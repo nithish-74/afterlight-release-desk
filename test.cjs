@@ -1,0 +1,11 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {filterReleases,stats,csv,formatDate,samples,valid}=require('./app.js');
+test('seed records valid',()=>assert.ok(samples.every(valid)));
+test('all categories count',()=>assert.deepEqual(stats(samples),{total:6,planned:2,scheduled:2,released:2}));
+test('upcoming compared to local calendar day',()=>assert.equal(filterReleases(samples,{view:'upcoming',today:'2026-12-29'}).length,4));
+test('past includes dates before today',()=>assert.equal(filterReleases(samples,{view:'past',today:'2026-12-29'}).length,2));
+test('search and status and kind combine',()=>assert.equal(filterReleases(samples,{query:'golden',kind:'Music',status:'Scheduled'})[0].title,'Golden Static'));
+test('no match',()=>assert.deepEqual(filterReleases(samples,{query:'unknown'}),[]));
+test('reverse date sort',()=>assert.equal(filterReleases(samples,{sort:'recent'})[0].title,'Glass Horizon'));
+test('CSV quoting and formula protection',()=>assert.ok(csv([{...samples[0],title:'=SUM(1,2)',notes:'Say "hi"'}]).includes('"\'=SUM(1,2)"')));
+test('date formatting stable',()=>assert.equal(formatDate('2027-01-08'),'8 Jan 2027'));

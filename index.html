@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171c19"><title>Afterlight — Release desk</title>
+<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="wordmark"><span class="brand-mark" aria-hidden="true">✳</span><span>afterlight<span class="brand-period">.</span><small>STUDIO OPERATIONS</small></span></div>
+  <div class="nav-caption">WORKSPACE</div>
+  <nav aria-label="Workspace"><a class="nav-link active" href="#desk"><span aria-hidden="true">▦</span> Release desk</a><a class="nav-link" href="#release-list"><span aria-hidden="true">▤</span> All releases</a></nav>
+  <div class="sidebar-bottom"><div class="status-dot"></div><div><strong>Local workspace</strong><small>Saved on this device</small></div></div>
+</aside>
+<main id="desk" class="main">
+<header class="top"><span class="eyebrow">STUDIO / RELEASES</span><span class="sample-tag">Demo workspace</span></header>
+<section class="hero">
+  <div><span class="overline"><span class="small-star">✳</span> KEEP THE GOOD STUFF MOVING</span><h1>Release desk<span>.</span></h1><p>One clear view of what’s shipping, what’s next, and what’s out in the world.</p></div>
+  <button class="primary" id="new-btn"><span aria-hidden="true">＋</span> New release</button>
+</section>
+<section class="stats" aria-label="Release overview">
+  <div class="stat"><span class="stat-label">Total releases</span><div class="stat-value" id="total-count">0</div><small>Across music & film</small></div>
+  <div class="stat"><span class="stat-label"><i class="dot planned"></i> In the works</span><div class="stat-value" id="planned-count">0</div><small>Planned or in production</small></div>
+  <div class="stat"><span class="stat-label"><i class="dot scheduled"></i> Scheduled</span><div class="stat-value" id="scheduled-count">0</div><small>Ready for release</small></div>
+  <div class="stat"><span class="stat-label"><i class="dot released"></i> Released</span><div class="stat-value" id="released-count">0</div><small>Out in the world</small></div>
+</section>
+<section id="release-list" class="list-section" aria-labelledby="list-heading">
+  <div class="section-header"><div><h2 id="list-heading">All releases</h2><p id="count-label" aria-live="polite"></p></div><button id="export-btn" class="secondary"><span aria-hidden="true">↓</span> Export CSV</button></div>
+  <div class="toolbar">
+    <div class="segments" aria-label="Show releases"><button class="segment selected" data-view="all" aria-pressed="true">All</button><button class="segment" data-view="upcoming" aria-pressed="false">Upcoming</button><button class="segment" data-view="past" aria-pressed="false">Past</button></div>
+    <div class="filters">
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search releases…" aria-label="Search releases"></label>
+      <label><span class="sr-only">Release type</span><select id="kind-filter"><option value="all">All types</option><option>Music</option><option>Film</option></select></label>
+      <label><span class="sr-only">Status</span><select id="status-filter"><option value="all">All statuses</option><option>Planned</option><option>In production</option><option>Scheduled</option><option>Released</option></select></label>
+      <label><span class="sr-only">Sort by date</span><select id="sort-filter"><option value="soon">Date ↑</option><option value="recent">Date ↓</option><option value="name">A – Z</option></select></label>
+    </div>
+  </div>
+  <div class="release-table" role="table" aria-label="Releases">
+    <div class="table-head" role="row"><span role="columnheader">Release</span><span role="columnheader">Type</span><span role="columnheader">Release date</span><span role="columnheader">Status</span><span role="columnheader" class="sr-only">Actions</span></div>
+    <div id="rows" role="rowgroup"></div>
+  </div>
+  <div id="empty" class="empty" hidden><span aria-hidden="true">✳</span><h3>No releases found</h3><p>Try a different search or reset your filters.</p><button class="secondary" id="reset-btn">Clear filters</button></div>
+</section>
+<footer><span><span class="small-star">✳</span> Afterlight — a calmer way to ship.</span><span>Sample content · no real production data</span></footer>
+</main>
+<dialog id="release-dialog" aria-labelledby="dialog-heading"><form id="release-form">
+<div class="dialog-top"><div><p class="overline">RELEASE DETAILS</p><h2 id="dialog-heading">New release</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close dialog">×</button></div>
+<label>Release title<input id="title-input" required maxlength="80" placeholder="e.g. Midnight Signals"></label>
+<div class="grid-fields"><label>Type<select id="type-input"><option>Music</option><option>Film</option></select></label><label>Release date<input id="date-input" type="date" required></label></div>
+<label>Status<select id="status-input"><option>Planned</option><option>In production</option><option>Scheduled</option><option>Released</option></select></label>
+<label>Artist / director<input id="owner-input" maxlength="80" placeholder="Who’s behind the release?"></label>
+<label>Notes<textarea id="notes-input" rows="3" maxlength="300" placeholder="Optional handoff notes"></textarea></label>
+<div class="dialog-actions"><button type="button" class="danger" id="delete-btn" hidden>Delete release</button><div class="spacer"></div><button type="button" id="cancel-dialog" class="secondary">Cancel</button><button type="submit" class="primary" id="save-btn">Save release</button></div>
+</form></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-heading"><form method="dialog"><h2 id="delete-heading">Delete this release?</h2><p>This removes the release from this device’s workspace. You can cancel to keep it.</p><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="danger solid" value="delete">Delete release</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
